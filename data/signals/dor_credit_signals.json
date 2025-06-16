@@ -1,0 +1,29 @@
+{
+    "parameters": {
+        "VC_W": 3,
+        "X_W": 2,
+        "Y_W": 2,
+        "D_W": 32
+    },
+    "in_signals" : {
+        "n_x": "X_W",
+        "n_y": "Y_W",
+        "n_v": 1,
+
+        "w_v": "VC_W",
+        "w_x": "X_W",
+        "w_y": "Y_W",
+
+        "i_x": "X_W",
+        "i_y": "Y_W",
+        "i_v": 1,
+        "i_vc_target": "VC_W",
+
+        "e_b": "VC_W"
+    },
+    "compare_when_true" : {
+        "n2s": "s_v or o_v",
+        "w2s": "(s_v or o_v) and (not n2s)",
+        "w2e": "e_v"
+    }
+}

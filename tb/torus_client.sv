@@ -1,0 +1,182 @@
+`timescale 1ns/1ps
+
+// reuses a lot of credit things so things can be compared
+module simple_client #(
+    parameter X_W = 2,
+    parameter Y_W = 2,
+    parameter D_W = 32,
+    parameter X = 2,
+    parameter Y = 2
+)
+(
+    input wire clk,
+    input wire rst,
+
+    input wire i_ack,
+    input wire o_v,
+    input wire s_v,
+    input wire [X_W-1:0] s_x,
+    input wire [Y_W-1:0] s_y,
+    input wire [D_W-1:0] s_data,
+
+    input wire e_out_v,
+    input wire [D_W-1:0] e_out_data,
+    input wire [X_W-1:0] e_out_x,
+    input wire [Y_W-1:0] e_out_y,
+
+    output reg i_v,
+    output reg [X_W-1:0] i_x,
+    output reg [Y_W-1:0] i_y,
+    output reg [D_W-1:0] i_data,
+
+    output reg w_in_v,
+    output reg [X_W-1:0] w_in_x,
+    output reg [Y_W-1:0] w_in_y,
+    output reg [D_W-1:0] w_in_data,
+
+    output reg           n_in_v,
+    output reg [X_W-1:0] n_in_x,
+    output reg [Y_W-1:0] n_in_y,
+    output reg [D_W-1:0] n_in_data
+);
+
+    integer n_pack_count;
+    integer w_pack_count;
+    integer pe_pack_count;
+    integer now;
+    
+    reg [3+Y_W+X_W-1:0] pe_targets [1024];
+    reg [3+Y_W+X_W-1:0] w_targets [1024];
+    reg [Y_W-1:0]          n_targets [1024];
+    reg                    random_numbers [8092];
+
+    initial begin
+        n_pack_count = 0;
+        w_pack_count = 0;
+        pe_pack_count = 0;
+        $readmemh("../data/credit_pe_packets.dat", pe_targets);
+        $readmemh("../data/credit_w_packets.dat", w_targets);
+        $readmemh("../data/credit_n_packets.dat", n_targets);
+
+        //just for safety...
+        $readmemb("../data/credit_rand_numbers.dat", random_numbers); 
+    end
+
+    integer __TEST_trace_fd;
+    initial begin
+      __TEST_trace_fd = $fopen(`TRACE_FILE, "w");
+    end
+
+    reg [X_W-1:0] next_i_x;
+    reg [Y_W-1:0] next_i_y;
+
+    reg [X_W-1:0] next_w_in_x;
+    reg [Y_W-1:0] next_w_in_y;
+
+    reg [Y_W-1:0] next_n_in_y;
+
+    wire w_accepted = w_in_v;
+    wire n_accepted = n_in_v;
+    wire i_accepted = i_ack;
+
+    always @(posedge clk) begin
+        if (rst) begin
+            now <= 0;
+            i_v <= 0;
+            i_x <= 0;
+            i_y <= 0;
+            i_data <= 0;
+            w_in_v <= 0;
+            w_in_x <= 0;
+            w_in_y <= 0;
+            w_in_data <= 0;
+            n_in_v <= 0;
+            n_in_x <= 0;
+            n_in_y <= 0;
+            n_in_data <= 0;
+        end 
+        else begin
+            now <= now + 1;
+        end
+
+        if(~rst & now > 0) begin
+            if(e_out_v) begin
+                $fwrite(__TEST_trace_fd, "RVC,%0d,%x,%d,%d,%0d\n",now,e_out_data, e_out_x, e_out_y, e_out_v);
+            end
+			if (o_v) begin
+				$fwrite(__TEST_trace_fd, "RO,%0d,%x,%d,%d,0\n",now,s_data,s_x,s_y);
+			end
+			if (s_v) begin
+				$fwrite(__TEST_trace_fd, "RS,%0d,%x,%d,%d,0\n",now,s_data,s_x,s_y);
+			end
+
+            // send input successful
+			if(i_accepted) begin
+				$fwrite(__TEST_trace_fd, "S,%0d,%x,%d,%d,%d\n",now,i_data,i_x,i_y,1);
+                i_v <= 0;
+			end
+
+            // send west successful
+            if(w_accepted) begin
+				$fwrite(__TEST_trace_fd, "S,%0d,%x,%d,%d,%d\n",now,w_in_data,w_in_x,w_in_y,1);
+                w_in_v <= 0;
+            end
+
+            // n successful
+            if(n_accepted) begin
+				$fwrite(__TEST_trace_fd, "S,%0d,%x,%d,%d,0\n",now,n_in_data,n_in_x,n_in_y);
+                n_in_v <= 0;
+            end
+
+            //should i try to send
+            if(random_numbers[now] && pe_pack_count < 1023 && (!i_v | i_accepted)) begin
+				$fwrite(__TEST_trace_fd, "AP,%0d,%x,%d,%d,%d\n",now+1,32'hB0BA0000+pe_pack_count,next_i_x,next_i_y,1);
+                pe_pack_count <= pe_pack_count + 1;
+                i_v <= 1;
+                i_x <= next_i_x;
+                i_y <= next_i_y;
+                i_data <= 32'hB0BA0000 + pe_pack_count;
+            end
+
+            //should n send
+            if(random_numbers[now+2048] && n_pack_count < 1023 && (!n_in_v | n_accepted)) begin
+				$fwrite(__TEST_trace_fd, "AN,%0d,%x,%0d,%d,0\n",now+1,32'hF00D0000 + n_pack_count,X,next_n_in_y);
+                n_pack_count <= n_pack_count + 1;
+                n_in_v <= 1;
+                n_in_x <= X_W'(X);
+                n_in_y <= next_n_in_y;
+                n_in_data <= 32'hF00D0000 + n_pack_count;
+            end
+
+            //should west try to send
+            if(random_numbers[now+4096] && w_pack_count < 1023 && (!w_in_v | w_accepted)) begin
+				$fwrite(__TEST_trace_fd, "AW,%0d,%x,%d,%d,%d\n",now+1,32'hCAFE0000 + w_pack_count,next_w_in_x,next_w_in_y,1);
+                w_pack_count <= w_pack_count+ 1;
+                w_in_v <= |(w_targets[w_pack_count][2:0]);
+                w_in_x <= next_w_in_x;
+                w_in_y <= next_w_in_y;
+                w_in_data <= 32'hCAFE0000 + w_pack_count;
+            end
+        end
+    end
+
+    always @(posedge clk) begin
+        if(rst) begin
+            next_i_x <= 0;
+            next_i_y <= 0;
+            next_w_in_x <= 0;
+            next_w_in_y <= 0;
+            next_n_in_y <= 0;
+        end
+        else begin
+            next_i_x <= pe_targets[pe_pack_count][X_W+Y_W+3-1:Y_W+3];
+            next_i_y <= pe_targets[pe_pack_count][Y_W+3-1:3];
+
+            next_n_in_y <= n_targets[n_pack_count];
+
+            next_w_in_x <= w_targets[w_pack_count][X_W+Y_W+3-1:Y_W+3];
+            next_w_in_y <= w_targets[w_pack_count][Y_W+3-1:3];
+        end
+    end
+endmodule
+

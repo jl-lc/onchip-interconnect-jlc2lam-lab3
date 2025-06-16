@@ -1,0 +1,24 @@
+{
+    "parameters": {
+        "X_W": 2,
+        "Y_W": 2
+    },
+    "in_signals" : {
+        "n_x": "X_W",
+        "n_y": "Y_W",
+        "n_v": 1,
+        "w_x": "X_W",
+        "w_y": "Y_W",
+        "w_v": 1,
+        "i_x": "X_W",
+        "i_y": "Y_W",
+        "i_v": 1,
+        "e_b": 1
+    },
+    "compare_when_true" : {
+        "n2s": "s_v or o_v",
+        "w2s": "(s_v or o_v) and (not n2s)",
+        "w2e": "e_v"
+    }
+}
+

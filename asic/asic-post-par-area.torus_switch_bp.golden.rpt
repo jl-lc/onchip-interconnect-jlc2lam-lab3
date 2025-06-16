@@ -1,0 +1,41 @@
+    Hinst Name       Module Name            Inst Count           Total Area
+------------------------------------------------------------------------
+torus_switch_bp                                    397             1815.120
+ dor_bp              DOR_BP_X_W2_Y_W2_X2_Y2         23               42.840
+ gen_xbar[0].xbar    torus_xbar_1b_0                 4                9.720
+ gen_xbar[10].xbar   torus_xbar_1b_26                4                9.720
+ gen_xbar[11].xbar   torus_xbar_1b_25                4                9.720
+ gen_xbar[12].xbar   torus_xbar_1b_24                4                9.720
+ gen_xbar[13].xbar   torus_xbar_1b_23                4                9.720
+ gen_xbar[14].xbar   torus_xbar_1b_22                4                9.720
+ gen_xbar[15].xbar   torus_xbar_1b_21                4                9.720
+ gen_xbar[16].xbar   torus_xbar_1b_20                4                9.720
+ gen_xbar[17].xbar   torus_xbar_1b_19                4                9.720
+ gen_xbar[18].xbar   torus_xbar_1b_18                4                9.720
+ gen_xbar[19].xbar   torus_xbar_1b_17                4                9.720
+ gen_xbar[1].xbar    torus_xbar_1b_35                4                9.720
+ gen_xbar[20].xbar   torus_xbar_1b_16                4                9.720
+ gen_xbar[21].xbar   torus_xbar_1b_15                4                9.720
+ gen_xbar[22].xbar   torus_xbar_1b_14                4                9.720
+ gen_xbar[23].xbar   torus_xbar_1b_13                4                9.720
+ gen_xbar[24].xbar   torus_xbar_1b_12                4                9.720
+ gen_xbar[25].xbar   torus_xbar_1b_11                4                9.720
+ gen_xbar[26].xbar   torus_xbar_1b_10                4                9.720
+ gen_xbar[27].xbar   torus_xbar_1b_9                 4                9.720
+ gen_xbar[28].xbar   torus_xbar_1b_8                 4                9.720
+ gen_xbar[29].xbar   torus_xbar_1b_7                 4                9.720
+ gen_xbar[2].xbar    torus_xbar_1b_34                4                9.720
+ gen_xbar[30].xbar   torus_xbar_1b_6                 4                9.720
+ gen_xbar[31].xbar   torus_xbar_1b_5                 4                9.720
+ gen_xbar[32].xbar   torus_xbar_1b_4                 4                9.720
+ gen_xbar[33].xbar   torus_xbar_1b_3                 4                9.720
+ gen_xbar[34].xbar   torus_xbar_1b_2                 4                9.720
+ gen_xbar[35].xbar   torus_xbar_1b_1                 4                9.720
+ gen_xbar[3].xbar    torus_xbar_1b_33                4                9.720
+ gen_xbar[4].xbar    torus_xbar_1b_32                4                9.720
+ gen_xbar[5].xbar    torus_xbar_1b_31                4                9.720
+ gen_xbar[6].xbar    torus_xbar_1b_30                4                9.720
+ gen_xbar[7].xbar    torus_xbar_1b_29                4                9.720
+ gen_xbar[8].xbar    torus_xbar_1b_28                4                9.720
+ gen_xbar[9].xbar    torus_xbar_1b_27                4                9.720
+ s0                  shadow_reg_combi_D_W36        116              507.240

@@ -1,0 +1,70 @@
+\documentclass[preview]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{shapes,positioning,calc,decorations,fit,intersections}
+\makeatletter
+\newcommand{\gettikzxy}[3]{%
+  \tikz@scan@one@point\pgfutil@firstofone#1\relax
+  \edef#2{\the\pgf@x}%
+  \edef#3{\the\pgf@y}%
+}
+\makeatother
+\begin{document}
+\begin{figure}
+  \centering
+  \begin{tikzpicture}
+    \node (muxe) [trapezium,thick,trapezium angle=67.5,draw,rotate=-90,align=center,
+      inner xsep=0pt,outer sep=0pt,minimum height=2mm,text width=5mm] at (1,1) {\scriptsize 2:1};
+    \node (muxs) [trapezium,thick,trapezium angle=67.5,draw,rotate=-180,align=center,
+      inner xsep=0pt,outer sep=0pt,minimum height=2mm,text width=5mm] at (0,0.25) {\rotatebox{180}{\scriptsize 3:1}};
+    \node (w) [draw=none,left=40mm of muxe.south west] {\scriptsize $w\_int$};
+    \node (e) [draw=none,right=5mm of muxe.north] {\scriptsize $e\_int$};
+    \node (n) [draw=none,above=25mm of muxs.south east] {\scriptsize $n$};
+    \node (s) [draw=none,below=5mm of muxs.north] {\scriptsize $s$};
+    \node (dor) [draw,fill=red!20] at ($(w|-n)+(2.0,-1.5)$) {\scriptsize route};
+    \gettikzxy{(s)}{\sx}{\sy};
+    \gettikzxy{(w)}{\wx}{\wy};
+    \node (pe) [draw=none] at ($(\wx,\sy)+(1,0)$) {\scriptsize $p$};
+    \draw [->,thick,name path=pe2e] (pe) |- (muxe.south east);
+    \draw [<-,thick,name path=n2s] (muxs.south east) -- (n.south);
+    \draw [<-,thick,name path=w2s] (muxs.south west) |- (w.east);
+    \node [circle,fill=black, inner sep=1 pt] at (w.east-|muxs.south west) {};
+    \node [circle,fill=black, inner sep=1 pt] at (muxe.south east-|muxs.south) {};
+    \draw [->,thick,name path=pe2s] (muxe.south east-|muxs.south) -- (muxs.south);
+    \draw [<-,thick,name path=w2e] (muxe.south west) -- (w.east);
+    \draw [->,thick] (muxe.north) -- (e);
+    \draw [->,thick] (muxs.north) -- (s);
+
+    \draw [<-,green] (muxe.west) |- (dor.east) node [midway,below left,text=green,draw=none] {\scriptsize $w2e$};
+    \draw [<-,green] (muxs.340) -| (dor.300) node [midway,above right,text=green,draw=none] {\scriptsize $w2s$};
+    \draw [<-,green] (muxs.390) -| (dor.240) node [near start,below,text=green,draw=none] {\scriptsize $n2s$};
+
+    \coordinate (tmp0) at ($(dor.south west)+(0.1,0)+(-1,-0.5)$);
+    \coordinate (penw0) at ($(pe.north west)+(0.1,0)$);
+    \draw [->,blue] ($(dor.south west)+(0.1,0)$) -- (tmp0-|penw0) {} -- (penw0) node [midway,sloped,below,rotate=180] {\scriptsize $i\_ack$};    
+    \draw [->,blue] (dor.210) |- (s) node [midway,above right] {\scriptsize $s\_v,o\_v$};
+    \draw [->,blue] (dor.25) -| (e) node [midway,below left] {\scriptsize $e\_v$};    
+
+    \coordinate (tmp) at ($(dor.south west)+(-1,-0.5)$);
+    \draw [->,red] (pe.north west) -- (tmp-|pe.north west) node [midway,sloped,above,text=red,draw=none] {\scriptsize $i\_v,x,y,vc$} -- (dor.south west);
+    \draw [->,red] (n) -| (dor.90) node [midway,below right,text=red,draw=none] {\scriptsize $n\_v,x,y$};
+    \draw [->,red] (w) |- (dor.160) node [midway,below right,text=red,draw=none] {\scriptsize $w\_v,x,y$};
+    
+    \node (cbptx) [draw,fill=yellow!10,align=center,right=0.225cm of e] {\scriptsize credit\\ \scriptsize bp\_tx};
+    \node (cbprx) [draw,fill=yellow!10,align=center,left=0.225cm of w] {\scriptsize credit\\\scriptsize  bp\_rx};
+    \node (wcgnt) [draw=none,above left=0.25cm and 0.25cm of cbprx,left] {\scriptsize $w\_cgnt$};
+    \node (ecgnt) [draw=none,above right=0.25cm and 0.25cm of cbptx,right] {\scriptsize $e\_cgnt$};
+    \draw [->,yellow] (ecgnt) -- (cbptx);
+    \draw [->,yellow] (cbprx) -- (wcgnt);
+    \draw [->] (cbprx) -- (w);
+    \draw [->] (e) -- (cbptx);
+    \draw [->] (cbptx) -- ++(1,0) node [right] {\scriptsize $e$};
+    \draw [<-] (cbprx) -- ++(-1,0) node [left] {\scriptsize $w$};
+
+    \draw [->,yellow] (cbptx) -- ++(-1,1.20) -| (dor.45) node [near start,above] {\scriptsize e\_credits};
+    \draw [<-,yellow] (cbprx) -- ++(1,1) -| (dor.135) node [near start,above] {\scriptsize w\_vc\_sel};
+
+%    \draw [<-,red] (wcgnt)  -| (dor.135) node [midway,above left,text=red,draw=none] {\scriptsize $w\_cgnt$};
+%    \draw [->,red] (ecgnt)  -| (dor.45) node [midway,above right,text=red,draw=none] {\scriptsize $e\_cgnt$};
+  \end{tikzpicture}
+\end{figure}
+\end{document}

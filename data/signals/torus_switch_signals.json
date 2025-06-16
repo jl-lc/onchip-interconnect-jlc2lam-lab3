@@ -1,0 +1,29 @@
+{
+    "parameters": {
+        "X_W": 2,
+        "Y_W": 2,
+        "D_W": 32
+    },
+    "in_signals" : {
+        "n_in_x": "X_W",
+        "n_in_y": "Y_W",
+        "n_in_v": 1,
+        "n_in_data": "D_W",
+        "w_in_x": "X_W",
+        "w_in_y": "Y_W",
+        "w_in_v": 1,
+        "w_in_data": "D_W",
+        "i_in_x": "X_W",
+        "i_in_y": "Y_W",
+        "i_in_v": 1,
+        "i_in_data": "D_W"
+    },
+    "compare_when_true": {
+        "s_out_x": "s_out_v or o_v",
+        "s_out_y": "s_out_v or o_v",
+        "s_out_data": "s_out_v or o_v",
+	    "e_out_x": "e_out_v",
+	    "e_out_y": "e_out_v",
+	    "e_out_data": "e_out_v"
+    }
+}
