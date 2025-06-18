@@ -27,12 +27,14 @@ module top #(
     wire [D_W-1:0] e_data;
     wire [D_W-1:0] s_data;
     wire w_b;
+    wire s_b;
 
     wire e_b;
     wire i_v;
     wire [X_W-1:0] i_x;
     wire [Y_W-1:0] i_y;
     wire [D_W-1:0] i_data;
+    wire n_b;
     wire n_in_v;
     wire [X_W-1:0] n_in_x;
     wire [Y_W-1:0] n_in_y;
@@ -43,6 +45,7 @@ module top #(
     wire [D_W-1:0] w_in_data;
 
     wire bp_into_switch;
+    wire bp_into_switch_s;
 
     bp_client #(.D_W(D_W), .X_W(X_W), .Y_W(Y_W), .X(X), .Y(Y), .FIFO_SIZE(CLIENT_FIFO_SIZE))
         cli (
@@ -50,6 +53,7 @@ module top #(
             .rst(rst),
             
             .bp_outof_switch(w_b),
+            .bp_outof_switch_n(n_b),
             .i_ack(i_ack),
             .o_v(o_v),
             .s_v(s_v),
@@ -77,7 +81,8 @@ module top #(
             .n_in_y(n_in_y),
             .n_in_data(n_in_data),
 
-            .bp_into_switch(bp_into_switch)
+            .bp_into_switch(bp_into_switch),
+            .bp_into_switch_s(bp_into_switch_s)
         );
 
     wire e_v_p;
@@ -91,6 +96,7 @@ module top #(
     wire [D_W-1:0] w_in_data_p;
 
     wire bp_outof_switch;
+    wire bp_outof_switch_n;
 
     simple_pipe #(.D_W(X_W+Y_W+D_W+1), .DEPTH(PIPELINE_STAGES))
         e_pipe(.clk(clk), .rst(rst), .in({e_v_p, e_x_p, e_y_p, e_data_p}), .out({e_v,e_x,e_y,e_data}));
@@ -98,11 +104,17 @@ module top #(
     simple_pipe #(.D_W(1), .DEPTH(PIPELINE_STAGES))
         bp_pipe_cli_to_switch (.clk(clk), .rst(rst), .in(bp_into_switch), .out(e_b));
 
+    simple_pipe #(.D_W(1), .DEPTH(PIPELINE_STAGES))
+        bp_pipe_cli_to_switch_s (.clk(clk), .rst(rst), .in(bp_into_switch_s), .out(s_b));
+
     simple_pipe #(.D_W(X_W+Y_W+D_W+1), .DEPTH(IN_PIPELINE_STAGES))
         w_pipe(.clk(clk), .rst(rst), .in({w_in_v, w_in_x, w_in_y, w_in_data}), .out({w_in_v_p, w_in_x_p, w_in_y_p, w_in_data_p}));
 
     simple_pipe #(.D_W(1), .DEPTH(IN_PIPELINE_STAGES))
         bp_pipe_switch_to_west(.clk(clk), .rst(rst), .in(bp_outof_switch), .out(w_b));
+
+    simple_pipe #(.D_W(1), .DEPTH(IN_PIPELINE_STAGES))
+        bp_pipe_switch_to_north(.clk(clk), .rst(rst), .in(bp_outof_switch_n), .out(n_b));
 
     torus_switch_bp #(.D_W(D_W), .X_W(X_W), .Y_W(Y_W), .X(X), .Y(Y)) dut(
         .clk(clk),
@@ -125,6 +137,9 @@ module top #(
 
         .e_b(e_b),
         .w_b(bp_outof_switch),
+        .n_b(bp_outof_switch_n),
+        .s_b(s_b),
+        .client_b(0),
 
         .i_ack(i_ack),
         .o_v(o_v),

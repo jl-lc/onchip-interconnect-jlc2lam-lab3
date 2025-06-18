@@ -13,6 +13,7 @@ module bp_client #(
     input wire rst,
 
     input wire bp_outof_switch,
+    input wire bp_outof_switch_n,
     input wire i_ack,
     input wire o_v,
     input wire s_v,
@@ -40,23 +41,27 @@ module bp_client #(
     output reg [Y_W-1:0] n_in_y,
     output reg [D_W-1:0] n_in_data,
 
-    output reg  bp_into_switch
+    output reg  bp_into_switch,
+    output reg  bp_into_switch_s
 );
 
 // duplicate to all channels for "credit client"
 wire [2:0] w_b = {bp_outof_switch, bp_outof_switch, bp_outof_switch};
+wire [2:0] n_b = {bp_outof_switch_n, bp_outof_switch_n, bp_outof_switch_n};
 wire [2:0] ___i_vc; //do not use
 
 // west in valid is or of w_in_v_credit;
 wire [2:0] w_in_v_credit;
 assign w_in_v = |w_in_v_credit;
 
+wire [2:0] n_in_v_credit;
+assign n_in_v = |n_in_v_credit;
+
 // read 
 wire bp_from_credit_client;
 wire ready = !bp_from_credit_client; //credit client bp is !ready
 assign bp_into_switch = fifo_full;
 
-//fifo for analyzing buffer size effect on dataloss
 logic push;
 logic [X_W+Y_W+D_W-1:0]   wdata;
 logic fifo_full;
@@ -102,9 +107,13 @@ credit_client #(.VC_W(3), .D_W(D_W), .X_W(X_W), .Y_W(Y_W), .X(X), .Y(Y))
         .rst(rst),
         
         .bp_outof_switch(w_b),
+        .bp_outof_switch_n(n_b),
         .i_ack(i_ack),
         .o_v(o_v),
-        .s_v(s_v),
+        .o_x(s_x),
+        .o_y(s_y),
+        .o_data(s_data),
+        .s_v({2'b0,s_v}),
         .s_x(s_x),
         .s_y(s_y),
         .s_data(s_data),
@@ -126,12 +135,13 @@ credit_client #(.VC_W(3), .D_W(D_W), .X_W(X_W), .Y_W(Y_W), .X(X), .Y(Y))
         .w_in_y(w_in_y),
         .w_in_data(w_in_data),
 
-        .n_in_v(n_in_v),
+        .n_in_v(n_in_v_credit),
         .n_in_x(n_in_x),
         .n_in_y(n_in_y),
         .n_in_data(n_in_data),
 
-        .bp_into_switch(bp_from_credit_client)
+        .bp_into_switch(bp_from_credit_client),
+        .bp_into_switch_s(bp_into_switch_s)
     );
 
 endmodule

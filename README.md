@@ -56,14 +56,17 @@ Inputs:
 4. `n_x`, `n_y`: X_W and Y_W bit inputs, destination address from north packet
 5. `w_x`, `w_y`: X_W and Y_W bit inputs, destination address from west packet
 6. `i_x`, `i_y`: X_W and Y_W bit inputs, destination address from PE packet
-7. `e_bp`: 1 bit input, backpressure from west input
+7. `e_b`: 1 bit input, backpressure from east link
+8. `s_b`: 1 bit input, backpressure from south link
+9. `client_b`: 1 bit input, backpressure from client
 
 Outputs:
 
 8. `e_v`: 1 bit output, east has valid data
 9. `s_v`: 1 bit output, south has valid data
 10. `o_v`: 1 bit output, south port carries PE output
-11. `w_bp`: 1 bit output, backressure to west output
+11. `w_b`: 1 bit output, backpressure to west link
+12. `n_b`: 1 bit output, backpressure to north link
 12. `w2e`: 1 bit output, mux-select for east port multiplexer
 13. `n2s`: 1 bit output, mux-select for south port multiplexer
 14. `w2s`: 1 bit output, mux-select for south port multiplexer
@@ -98,18 +101,21 @@ Inputs:
 5. `w_x`, `w_y`: X_W and Y_W bit inputs, destination address from west packet
 6. `i_x`, `i_y`: X_W and Y_W bit inputs, destination address from PE packet
 7. `i_vc`: VC_W bit input, indicates which VC the packet belongs to. This is absnet in W and N ports as the credit_bp_rx logic pre-selects your VC for you. In practice this will also be exposed to the dor logic.
-8. `e_bp`: 1 bit input, credits from east output (typically this will be the entire C-bit credit count, but we do not need it here)
+8. `e_b`: 1 bit input, credits from east output (typically this will be the entire C-bit credit count, but we do not need it here), functionally same as backpressure
+9. `s_b`: 1 bit input, credits from south output (typically this will be the entire C-bit credit count, but we do not need it here)
+10. `client_b`: 1 bit input, backpressure from client
 
 Outputs:
 
-9. `e_v`: 1 bit output, east has valid data
-10. `s_v`: 1 bit output, south has valid data
-11. `o_v`: 1 bit output, south port carries PE output
-12. `w_bp`: 1 bit output, backpressure to credit_bp_rx unit. This gets converted into a credit grant to west input hidden inside the SystemVerilog interface later.
-13. `w2e`: 1 bit output, mux-select for east port multiplexer
-14. `n2s`: 1 bit output, mux-select for south port multiplexer
-15. `w2s`: 1 bit output, mux-select for south port multiplexer
-16. `i_ack`: 1 bit output, acknowledgement to PE port on consuming packet
+11. `e_v`: 1 bit output, east has valid data
+12. `s_v`: 1 bit output, south has valid data
+13. `o_v`: 1 bit output, output data is valid
+14. `w_b`: 1 bit output, backpressure to credit_bp_rx unit. This gets converted into a credit grant to west input hidden inside the SystemVerilog interface later.
+15. `n_b`: 1 bit output, backpressure to north credit_bp_rx unit. This gets converted into a credit grant to north input hidden inside the SystemVerilog interface later.
+16. `w2e`: 1 bit output, mux-select for east port multiplexer
+17. `n2s`: 1 bit output, mux-select for south port multiplexer
+18. `w2s`: 1 bit output, mux-select for south port multiplexer
+19. `i_ack`: 1 bit output, acknowledgement to PE port on consuming packet
 
 As before, the PE interface does have an implied handshake/backpressure through the use of `i_ack`. For coherence, we may have to revisit this inteface.
 

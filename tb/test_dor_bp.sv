@@ -6,7 +6,7 @@ module top #(
     parameter X = 2,
     parameter Y = 2,
     parameter VC_FIFO_DEPTH = 32,
-    parameter PIPELINE_STAGES = 3
+    parameter PIPELINE_STAGES = 0
 )
 (
     input wire clk,
@@ -36,7 +36,7 @@ module top #(
     end
 
     wire e_v, s_v, o_v, i_ack, n2s, w2s, w2e;
-    wire w_b;
+    wire w_b, n_b;
 
     DOR_BP #(.X_W(X_W), .Y_W(Y_W), .X(X), .Y(Y)) dut(
         .i_v(cur_test`DUT_SIG_I_V),
@@ -49,6 +49,9 @@ module top #(
         .w_x(cur_test`DUT_SIG_W_X),
         .w_y(cur_test`DUT_SIG_W_Y),
         .e_b(cur_test`DUT_SIG_E_B),
+        .client_b(cur_test`DUT_SIG_CLIENT_B),
+        .s_b(cur_test`DUT_SIG_S_B),
+        .n_b(n_b),
         .w_b(w_b),
         .e_v(e_v),
         .s_v(s_v),
@@ -62,12 +65,12 @@ module top #(
     integer __TEST_trace_fd;
     initial begin
       __TEST_trace_fd = $fopen(`TRACE_FILE, "w");
-      $fwrite(__TEST_trace_fd, "e_v,s_v,o_v,w_b,n2s,w2s,w2e,i_ack\n");
+      $fwrite(__TEST_trace_fd, "e_v,s_v,o_v,w_b,n_b,n2s,w2s,w2e,i_ack\n");
     end
 
     always @(negedge clk) begin
         if(~rst) begin
-            $fwrite(__TEST_trace_fd, "%b,%b,%b,%b,%b,%b,%b,%b\n", e_v, s_v, o_v, w_b, n2s, w2s, w2e, i_ack);
+            $fwrite(__TEST_trace_fd, "%b,%b,%b,%b,%b,%b,%b,%b,%b\n", e_v, s_v, o_v, w_b, n_b, n2s, w2s, w2e, i_ack);
         end
     end
 
