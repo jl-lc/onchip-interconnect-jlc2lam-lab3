@@ -1,48 +1,48 @@
 #!/bin/zsh
 
 make clean
-make run TEST=dor
-out1=`python3 scripts/diff_output.py -t torus_switch -i sim/output.hex -g data/dor_golden.hex `
+make run TEST=dor DATA_FILE=dor_input0.hex
+out1=`python3.9 scripts/diff_output.py -t torus_switch -i sim/output.hex -g data/dor_golden.hex `
 dat1=`echo $out1 | grep "Thank Mr. Goose" | wc -l`
 
 make clean
-make run TEST=dor DEFINE_X=1 DEFINE_Y=3
-out2=`python3 scripts/diff_output.py -t torus_switch -i sim/output.hex -g data/dor_golden_2.hex `
+make run TEST=dor DATA_FILE=dor_input1.hex DEFINE_X=1 DEFINE_Y=3
+out2=`python3.9 scripts/diff_output.py -t torus_switch -i sim/output.hex -g data/dor_golden_2.hex `
 dat2=`echo $out2 | grep "Thank Mr. Goose" | wc -l`
 
 make clean
-make run TEST=torus_switch
-out3=`python3 scripts/diff_output.py -t torus_switch -i sim/output.hex -g data/torus_switch_golden.hex `
+make run TEST=torus_switch DATA_FILE=torus_switch0_input.hex
+out3=`python3.9 scripts/diff_output.py -t torus_switch -i sim/output.hex -g data/torus_switch_golden.hex `
 dat3=`echo $out3 | grep "Thank Mr. Goose" | wc -l`
 
 make clean
-make run TEST=torus_switch DEFINE_X=1 DEFINE_Y=3
-out4=`python3 scripts/diff_output.py -t torus_switch -i sim/output.hex -g data/torus_switch_golden_2.hex `
+make run TEST=torus_switch DEFINE_X=1 DEFINE_Y=3 DATA_FILE=torus_switch1_input.hex
+out4=`python3.9 scripts/diff_output.py -t torus_switch -i sim/output.hex -g data/torus_switch_golden_2.hex `
 dat4=`echo $out4 | grep "Thank Mr. Goose" | wc -l`
 
 make clean
 make run TEST=dor_bp DEFINE_X=0 DEFINE_Y=0
-out5=`python3 scripts/diff_output.py -t dor_bp -i sim/output.hex -g data/dor_bp_golden.hex `
+out5=`python3.9 scripts/diff_output.py -t torus_switch -i sim/output.hex -g data/dor_bp_golden.hex `
 dat5=`echo $out5 | grep "Thank Mr. Goose" | wc -l`
 
 make clean
 make run TEST=dor_credit DATA_FILE=dor_credit_basic.hex DEFINE_X=2 DEFINE_Y=2
-out6=`python3 scripts/diff_output.py -t dor_credit -i sim/output.hex -g data/dor_credit_basic_golden.hex`
+out6=`python3.9 scripts/diff_output.py -t dor_credit -i sim/output.hex -g data/dor_credit_basic_golden.hex`
 dat6=`echo $out6 | grep "Thank Mr. Goose" | wc -l`
 
 make clean
 make run TEST=dor_credit DATA_FILE=dor_credit_stress.hex DEFINE_X=2 DEFINE_Y=2
-out7=`python3 scripts/diff_output.py -t dor_credit -i sim/output.hex -g data/dor_credit_stress_golden.hex `
+out7=`python3.9 scripts/diff_output.py -t dor_credit -i sim/output.hex -g data/dor_credit_stress_golden.hex `
 dat7=`echo $out7 | grep "Thank Mr. Goose" | wc -l`
 
 make clean
 make run TEST=torus_switch_credit RUN_CYCLES=32768 DEFINE_X=2 DEFINE_Y=2
-out8=`python3 scripts/checkPacketLog.py -f sim/output.hex `
+out8=`python3.9 scripts/checkPacketLog.py -f sim/output.hex `
 dat8=`echo $out8 | grep "Thank Mr. Goose" | wc -l`
 
 make clean
-make run TEST=torus_switch_bp RUN_CYCLES=32768 DEFINE_X=2 DEFINE_Y=2 PIPELINE_STAGES=0
-out9=`python3 scripts/checkPacketLog.py -f sim/output.hex --bp `
+make run TEST=torus_switch_bp RUN_CYCLES=32768 DEFINE_X=2 DEFINE_Y=2
+out9=`python3.9 scripts/checkPacketLog.py -f sim/output.hex --bp `
 dat9=`echo $out9 | grep "Thank Mr. Goose" | wc -l`
 
 make clean
