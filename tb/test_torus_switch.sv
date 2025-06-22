@@ -33,6 +33,12 @@ module top #(
 
             cur_test <= tests[test_num];
             test_num <= test_num + 1;
+
+
+            if (cur_test`DUT_SIG_N_IN_V == 1 && cur_test`DUT_SIG_N_IN_X != X_W'(X)) begin
+                $display("%d %d", cur_test`DUT_SIG_N_IN_X, X_W'(X));
+                $error("Bad X input...");
+            end 
         end
     end
 

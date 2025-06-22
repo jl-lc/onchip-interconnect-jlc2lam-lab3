@@ -64,3 +64,4 @@ if [[ $dat10 -gt 0 ]]; then dat10=8 else dat10=0; fi
 #echo "dor,dor2,torus_switch,torus_switch2,dor_bp,dor_credit_basic,dor_credit_stress,torus_credit,torus_bp,torus_switch_pipelined"
 echo "GRADE,$dat1,$dat2,$dat3,$dat4,$dat5,$dat6,$dat7,$dat8,$dat9,$dat10"
 
+
