@@ -94,21 +94,21 @@ As before, the PE interface does have an implied handshake/backpressure through 
 
 Inputs:
 
-1. `n_v`: 1 bit input, north has valid data
-2. `w_v`: 1 bit input, west has valid data
+1. `n_v`: VC_W bit input, north has valid data
+2. `w_v`: VC_W bit input, west has valid data
 3. `i_v`: 1 bit input, PE has valid data
 4. `n_x`, `n_y`: X_W and Y_W bit inputs, destination address from north packet
 5. `w_x`, `w_y`: X_W and Y_W bit inputs, destination address from west packet
 6. `i_x`, `i_y`: X_W and Y_W bit inputs, destination address from PE packet
-7. `i_vc`: VC_W bit input, indicates which VC the packet belongs to. This is absnet in W and N ports as the credit_bp_rx logic pre-selects your VC for you. In practice this will also be exposed to the dor logic.
-8. `e_b`: 1 bit input, credits from east output (typically this will be the entire C-bit credit count, but we do not need it here), functionally same as backpressure
-9. `s_b`: 1 bit input, credits from south output (typically this will be the entire C-bit credit count, but we do not need it here)
-10. `client_b`: 1 bit input, backpressure from client
+7. `i_vc`: VC_W bit input, indicates which VC the packet belongs to.
+8. `e_b`: VC_W bit input, credits from east output (typically this will be the entire C-bit credit count, but we do not need it here), functionally same as backpressure
+9. `s_b`: VC_W bit input, credits from south output (typically this will be the entire C-bit credit count, but we do not need it here)
+10. `client_b`: VC_W bit input, backpressure from client
 
 Outputs:
 
-11. `e_v`: 1 bit output, east has valid data
-12. `s_v`: 1 bit output, south has valid data
+11. `e_v`: VC_W bit output, east has valid data
+12. `s_v`: VC_W bit output, south has valid data
 13. `o_v`: 1 bit output, output data is valid
 14. `w_b`: 1 bit output, backpressure to credit_bp_rx unit. This gets converted into a credit grant to west input hidden inside the SystemVerilog interface later.
 15. `n_b`: 1 bit output, backpressure to north credit_bp_rx unit. This gets converted into a credit grant to north input hidden inside the SystemVerilog interface later.
