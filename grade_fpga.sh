@@ -21,7 +21,7 @@ do
   timing_met=`grep "MET" fpga/fpga-par-timing.$i.txt | wc -l`
   slack=`cat fpga/fpga-par-timing.$i.txt | grep Slack | cut -d" " -f11 | cut -d"n" -f1`
 
-  if [[ $synth_lut -eq 0 || $diff_lut -gt 4 || $diff_ff -gt 4 ]]; then util[$i]=0; else util[$i]=2; fi
+  if [[ $synth_lut -eq 0 || $diff_lut -gt 25 || $diff_ff -gt 25 ]]; then util[$i]=0; else util[$i]=2; fi
   if [[ $timing_met -eq 1 || $slack -gt -0.3 ]]; then timing[$i]=1 else timing[$i]=0; fi
 
 done

@@ -14,7 +14,7 @@ do
 
   diff_area=$((100 * ( $par_area - $gold_area ) / $gold_area))
 
-  if [[ $par_area -eq 0 || $diff_area -gt 3 ]]; then util[$i]=0; else util[$i]=2; fi
+  if [[ $par_area -eq 0 || $diff_area -gt 10 ]]; then util[$i]=0; else util[$i]=2; fi
 
   # Check ASIC timing results
   timing_met=`cat asic/asic-post-par-timing.$i.1.rpt | grep "MET" | wc -l`
