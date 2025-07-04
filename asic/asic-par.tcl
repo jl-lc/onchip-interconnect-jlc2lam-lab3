@@ -1,6 +1,6 @@
 set init_mmmc_file "setup-timing.tcl"
-set init_verilog   "asic-post-synth.$asictop.v"
-set init_top_cell  "$asictop"
+set init_verilog   "asic-post-synth.$asictop.$datawidth.v"
+set init_top_cell  "${asictop}_D_W${datawidth}"
 set init_lef_file  "/CMC/kits/tsmc_65nm_libs/tcbn65gplus_200a/TSMCHOME/digital/Back_End/lef/tcbn65gplus_200a/lef/tcbn65gplus_9lmT2.lef"
 set init_gnd_net   "VSS"
 set init_pwr_net   "VDD"
@@ -33,17 +33,17 @@ verifyConnectivity
 
 verify_drc
 
-saveNetlist asic-post-par.$asictop.v
+saveNetlist asic-post-par.$asictop.$datawidth.v
 
 extractRC
 #rcOut -rc_corner typical -spef asic-post-par.spef
 write_sdf post-par.sdf -interconn all -setuphold split
 
-streamOut post-par.$asictop.gds -merge "/CMC/kits/tsmc_65nm_libs/tcbn65gplus_200a/TSMCHOME/digital/Back_End/gds/tcbn65gplus_140a/tcbn65gplus.gds" 
+streamOut post-par.$asictop.$datawidth.gds -merge "/CMC/kits/tsmc_65nm_libs/tcbn65gplus_200a/TSMCHOME/digital/Back_End/gds/tcbn65gplus_140a/tcbn65gplus.gds" 
 #-mapFile "/CMC/kits/tsmc_65nm_libs/tcbn65gplus_200a/TSMCHOME/digital/Back_End/milkyway/tcbn65gplus_200a/gdsout_6X2Z.map"
 
-report_timing > asic-post-par-timing.$asictop.rpt
-report_area > asic-post-par-area.$asictop.rpt
-report_power -hierarchy all > asic-post-par-power.$asictop.rpt
+report_timing > asic-post-par-timing.$asictop.$datawidth.rpt
+report_area > asic-post-par-area.$asictop.$datawidth.rpt
+report_power -hierarchy all > asic-post-par-power.$asictop.$datawidth.rpt
 
 exit
