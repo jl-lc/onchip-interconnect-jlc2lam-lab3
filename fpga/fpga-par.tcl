@@ -47,7 +47,7 @@ open_run impl_1 -name impl_1
 write_verilog -force -mode timesim -sdf_anno true -sdf_file fpga-post-par.sdf fpga-post-par.v
 write_sdf -force fpga-post-par.sdf
 
-report_utilization -file fpga-par-utilization.[lindex $argv 0].txt
-report_timing -file fpga-par-timing.[lindex $argv 0].txt
+report_utilization -file fpga-par-utilization.$datawidth.txt
+report_timing -file fpga-par-timing.$datawidth.txt
 
 exit
