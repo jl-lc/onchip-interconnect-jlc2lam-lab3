@@ -1,9 +1,9 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
-| Date         : Fri Jul  4 15:05:51 2025
+| Date         : Fri Jul  4 18:32:38 2025
 | Host         : uwing running 64-bit AlmaLinux release 8.10 (Cerulean Leopard)
-| Command      : report_utilization -file fpga-par-utilization.torus_switch_credit.txt
+| Command      : report_utilization -file fpga-par-utilization.torus_switch_credit.1.txt
 | Design       : torus_switch_credit
 | Device       : xc7z020clg400-1
 | Speed File   : -1
