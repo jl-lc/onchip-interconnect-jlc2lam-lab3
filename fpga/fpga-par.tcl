@@ -1,3 +1,8 @@
+set top [lindex $argv 0]
+set datawidth [lindex $argv 1]
+set xwidth [lindex $argv 2]
+set ywidth [lindex $argv 3]
+
 create_project -force par ./par -part xc7z020clg400-1
 set_property board_part www.digilentinc.com:pynq-z1:part0:1.0 [current_project]
 add_files ../rtl/torus_xbar_1b.sv
@@ -24,7 +29,8 @@ set_property FILE_TYPE SystemVerilog [get_files ../rtl/torus_switch_bp.sv]
 set_property FILE_TYPE SystemVerilog [get_files ../rtl/torus_switch_credit.sv]
 
 update_compile_order -fileset sources_1
-set_property top [lindex $argv 0] [current_fileset]
+set_property top $top [current_fileset]
+set_property generic "D_W=$datawidth X_W=$xwidth Y_W=$ywidth" [current_fileset]
 
 set_property -name {STEPS.SYNTH_DESIGN.ARGS.MORE OPTIONS} -value {-mode out_of_context} -objects [get_runs synth_1]
 
