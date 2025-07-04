@@ -1,5 +1,5 @@
 TEST ?= dor
-D_W ?= 32
+D_W ?= 1
 X_W ?= 2
 Y_W ?= 2
 
@@ -52,7 +52,7 @@ compile: $(SRC) tb/test_base.cpp
 		--exe tb/test_base.cpp \
 		-top-module top \
 		--Mdir $(SIM_DIR)
-	make -C $(SIM_DIR) -f V$(TOP).mk V$(TOP) 
+	make -C $(SIM_DIR) -f V$(TOP).mk V$(TOP)
 
 run: compile
 	echo "Verilator Running Test"
@@ -85,21 +85,25 @@ prep: rtl/* tb/* data/*
 	#mv $(SIM_DIR)/output.hex $(DATA_DIR)/matrix_arb_golden.hex
 	#make clean
 
+prep_hw:
+	make fpga-run TEST=torus_switch D_W=1 X_W=2 Y_W=2
+	make fpga-run TEST=torus_switch_bp D_W=1 X_W=2 Y_W=2
+	make fpga-run TEST=torus_switch_credit D_W=1 X_W=2 Y_X=2
+	make asic-run TEST=torus_switch D_W=1 X_W=2 Y_W=2
+	make asic-run TEST=torus_switch_bp D_W=1 X_W=2 Y_W=2
+	make asic-run TEST=torus_switch_credit D_W=1 X_W=2 Y_W=2
 
 fpga-run:
-	cd fpga; vivado -mode tcl -source fpga-par.tcl -tclargs torus_switch $(D_W) $(X_W) $(Y_W); cd ..
-	cd fpga; vivado -mode tcl -source fpga-par.tcl -tclargs torus_switch_bp $(D_W) $(X_W) $(Y_W); cd ..
-	cd fpga; vivado -mode tcl -source fpga-par.tcl -tclargs torus_switch_credit $(D_W) $(X_W) $(Y_W); cd ..
+	cd fpga; vivado -mode tcl -source fpga-par.tcl -tclargs $(TEST) $(D_W) $(X_W) $(Y_W); cd ..
+	cp fpga/fpga-par-utilization.$(TEST).txt fpga/fpga-par-utilization.$(TEST).golden.$(D_W).txt
+
 
 asic-run:
-	cd asic; dc_shell-xg-t -f asic-synth.tcl -x "set asictop torus_switch; set datawidth 1"; innovus -64 -no_gui -execute "set asictop torus_switch; set datawidth 1" -files asic-par.tcl; cd ..
-	cd asic; dc_shell-xg-t -f asic-synth.tcl -x "set asictop torus_switch_bp; set datawidth 1"; innovus -64 -no_gui -execute "set asictop torus_switch_bp; set datawidth 1" -files asic-par.tcl; cd ..
-	cd asic; dc_shell-xg-t -f asic-synth.tcl -x "set asictop torus_switch_credit; set datawidth 1"; innovus -64 -no_gui -execute "set asictop torus_switch_credit; set datawidth 1" -files asic-par.tcl; cd ..
+	cd asic; dc_shell-xg-t -f asic-synth.tcl -x $(ASIC_TORUS_STR); innovus -64 -no_gui -execute $(ASIC_TORUS_STR) -files asic-par.tcl; cd ..
+	cp asic/asic-post-par-area.torus_switch.1.rpt asic/asic-post-par-area.$(TEST).golden.$(D_W).rpt
 
 asic-custom-cell:
-	cd customcell; dc_shell-xg-t -f asic-synth.tcl -x "set asictop torus_switch; set datawidth 1"; innovus -64 -no_gui -execute "set asictop torus_switch; set datawidth 1" -files asic-par.tcl; cd ..
-	cd customcell; dc_shell-xg-t -f asic-synth.tcl -x "set asictop torus_switch_bp; set datawidth 1"; innovus -64 -no_gui -execute "set asictop torus_switch_bp; set datawidth 1" -files asic-par.tcl; cd ..
-	cd customcell; dc_shell-xg-t -f asic-synth.tcl -x "set asictop torus_switch_credit; set datawidth 1"; innovus -64 -no_gui -execute "set asictop torus_switch_credit; set datawidth 1" -files asic-par.tcl; cd ..
+	cd customcell; dc_shell-xg-t -f asic-synth.tcl -x $(ASIC_TORUS_STR); innovus -64 -no_gui -execute $(ASIC_TORUS_STR) -files asic-par.tcl; cd ..
 
 grade.csv: grade.sh rtl/* tb/* data/*
 	./grade.sh > grade.csv
