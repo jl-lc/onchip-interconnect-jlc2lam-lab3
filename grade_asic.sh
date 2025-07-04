@@ -17,8 +17,8 @@ do
   if [[ $par_area -eq 0 || $diff_area -gt 3 ]]; then util[$i]=0; else util[$i]=2; fi
 
   # Check ASIC timing results
-  timing_met=`cat asic/asic-post-par-timing.$i.1.rpt | grep "slack" | grep "MET" | wc -l`
-  slack=`cat asic/asic-post-par-timing.$i.1.rpt | grep "slack"  | tr -s ' ' | cut -d" " -f4`
+  timing_met=`cat asic/asic-post-par-timing.$i.1.rpt | grep "MET" | wc -l`
+  slack=`cat asic/asic-post-par-timing.$i.1.rpt | grep "Slack"  | tr -s ' ' | cut -d" " -f4`
 
   if [[ $timing_met -eq 1 || $slack -gt -0.3 ]]; then timing[$i]=1 else timing[$i]=0; fi
 
