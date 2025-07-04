@@ -86,24 +86,35 @@ prep: rtl/* tb/* data/*
 	#make clean
 
 prep_hw:
-	make fpga-run TEST=torus_switch D_W=1 X_W=2 Y_W=2
-	make fpga-run TEST=torus_switch_bp D_W=1 X_W=2 Y_W=2
-	make fpga-run TEST=torus_switch_credit D_W=1 X_W=2 Y_X=2
-	make asic-run TEST=torus_switch D_W=1 X_W=2 Y_W=2
-	make asic-run TEST=torus_switch_bp D_W=1 X_W=2 Y_W=2
-	make asic-run TEST=torus_switch_credit D_W=1 X_W=2 Y_W=2
+	make fpga-run
+	make asic-run
 
 fpga-run:
-	cd fpga; vivado -mode tcl -source fpga-par.tcl -tclargs $(TEST) $(D_W) $(X_W) $(Y_W); cd ..
-	cp fpga/fpga-par-utilization.$(TEST).txt fpga/fpga-par-utilization.$(TEST).golden.$(D_W).txt
+	make fpga-helper TEST=torus_switch D_W=1 X_W=2 Y_W=2
+	make fpga-helper TEST=torus_switch_bp D_W=1 X_W=2 Y_W=2
+	make fpga-helper TEST=torus_switch_credit D_W=1 X_W=2 Y_X=2
 
+fpga-helper:
+	cd fpga; vivado -mode tcl -source fpga-par.tcl -tclargs $(TEST) $(D_W) $(X_W) $(Y_W); cd ..
+	# cp fpga/fpga-par-utilization.$(TEST).txt fpga/fpga-par-utilization.$(TEST).golden.$(D_W).txt
 
 asic-run:
+	make asic-helper TEST=torus_switch D_W=1 X_W=2 Y_W=2
+	make asic-helper TEST=torus_switch_bp D_W=1 X_W=2 Y_W=2
+	make asic-helper TEST=torus_switch_credit D_W=1 X_W=2 Y_W=2
+
+asic-helper:
 	cd asic; dc_shell-xg-t -f asic-synth.tcl -x $(ASIC_TORUS_STR); innovus -64 -no_gui -execute $(ASIC_TORUS_STR) -files asic-par.tcl; cd ..
-	cp asic/asic-post-par-area.torus_switch.1.rpt asic/asic-post-par-area.$(TEST).golden.$(D_W).rpt
+	# cp asic/asic-post-par-area.torus_switch.1.rpt asic/asic-post-par-area.$(TEST).golden.$(D_W).rpt
 
 asic-custom-cell:
+	make asic-custom-cell-helper TEST=torus_switch D_W=1 X_W=2 Y_W=2
+	make asic-custom-cell-helper TEST=torus_switch_bp D_W=1 X_W=2 Y_W=2
+	make asic-custom-cell-helper TEST=torus_switch_credit D_W=1 X_W=2 Y_W=2
+
+asic-custom-cell-helper:
 	cd customcell; dc_shell-xg-t -f asic-synth.tcl -x $(ASIC_TORUS_STR); innovus -64 -no_gui -execute $(ASIC_TORUS_STR) -files asic-par.tcl; cd ..
+
 
 grade.csv: grade.sh rtl/* tb/* data/*
 	./grade.sh > grade.csv
