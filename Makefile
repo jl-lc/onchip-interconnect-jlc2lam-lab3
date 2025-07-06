@@ -92,7 +92,7 @@ prep_hw:
 fpga-run:
 	make fpga-helper TEST=torus_switch D_W=1 X_W=2 Y_W=2
 	make fpga-helper TEST=torus_switch_bp D_W=1 X_W=2 Y_W=2
-	make fpga-helper TEST=torus_switch_credit D_W=1 X_W=2 Y_X=2
+	make fpga-helper TEST=torus_switch_credit D_W=1 X_W=2 Y_W=2
 
 fpga-helper:
 	cd fpga; vivado -mode tcl -source fpga-par.tcl -tclargs $(TEST) $(D_W) $(X_W) $(Y_W); cd ..
