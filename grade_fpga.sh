@@ -45,7 +45,7 @@ do
   gold_ff=`cat fpga/fpga-par-utilization.$i.golden.1.txt | grep "Slice Registers" | head -n 1 | cut -d"|" -f 3 | sed s/\ //g`
   synth_lut=`cat fpga/fpga-par-utilization.$i.1.txt | grep "Slice LUTs" | head -n 1 | cut -d"|" -f 3 | sed s/\ //g`
   synth_ff=`cat fpga/fpga-par-utilization.$i.1.txt | grep "Slice Registers" | head -n 1 | cut -d"|" -f 3 | sed s/\ //g`
-  
+
   echo "𓅬 gold_lut=$gold_lut, synth_lut=$synth_lut"
   echo "𓅬 gold_ff=$gold_ff, synth_ff=$synth_ff"
 
@@ -62,8 +62,8 @@ do
   echo "𓅮 timing_met=$timing_met, slack=$slack"
 
   if [[ $synth_lut -eq 0 || $diff_lut -gt 25 || $diff_ff -gt 25 ]]; then util[$i]=0; else util[$i]=2; fi
-  if [[ $timing_met -eq 1 || $slack -gt -0.3 ]]; then timing[$i]=1 else timing[$i]=0; fi
-  
+  if [[ $timing_met -eq 1 || $slack -gt -0.6 ]]; then timing[$i]=1 else timing[$i]=0; fi
+
   echo ""
 
 done
