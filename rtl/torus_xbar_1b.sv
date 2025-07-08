@@ -13,5 +13,7 @@ module torus_xbar_1b
 );
 
 // Copy your lab1 Verilog here!
+assign eo = wtoe ? wi : pi;
+assign so = ntos ? ni : wtos ? wi : pi;
 
 endmodule
