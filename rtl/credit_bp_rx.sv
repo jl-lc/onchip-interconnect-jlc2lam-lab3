@@ -126,35 +126,46 @@ reg [2*VC_W-1:0] grant_base;
 
 generate
 if(VC_W > 1) begin
-    //generate round robin selection logic
-    wire [VC_W-1:0] next_grant;
-    always @(posedge clk) begin
-        if(rst) begin
-            grant <= 0;
-            grant_base <= 1;
-        end
-        else begin
-            grant <= next_grant;
-            if(i_b) begin //backpressured, pop was not asserted keep same grant as before
-                grant_base <= grant_base;
-            end 
-            else if(|next_grant) begin
-                grant_base <= {VC_W'(0), next_grant[VC_W-2:0], next_grant[VC_W-1]};
-            end 
-            else begin
-                grant_base <= 1;
-            end
-        end
-    end
+    // //generate round robin selection logic
+    // wire [VC_W-1:0] next_grant;
+    // always @(posedge clk) begin
+    //     if(rst) begin
+    //         grant <= 0;
+    //         grant_base <= 1;
+    //     end
+    //     else begin
+    //         grant <= next_grant;
+    //         if(i_b) begin //backpressured, pop was not asserted keep same grant as before
+    //             grant_base <= grant_base;
+    //         end 
+    //         else if(|next_grant) begin
+    //             grant_base <= {VC_W'(0), next_grant[VC_W-2:0], next_grant[VC_W-1]};
+    //         end 
+    //         else begin
+    //             grant_base <= 1;
+    //         end
+    //     end
+    // end
 
-    // baesd off altera fair arbiter
-    // unset first bit in request greater or equal to grant_base
-    // and now request & ~(modified_request) will only have the desired bit
-    // (bit that was unset in modified_request)
-    // extract the unset bit
-    wire [2*VC_W-1:0] double_req = {req,req};
-    wire [2*VC_W-1:0] double_grant = double_req & ~(double_req-grant_base);
-    assign next_grant = double_grant[VC_W-1:0] | double_grant[2*VC_W-1:VC_W];
+    // // baesd off altera fair arbiter
+    // // unset first bit in request greater or equal to grant_base
+    // // and now request & ~(modified_request) will only have the desired bit
+    // // (bit that was unset in modified_request)
+    // // extract the unset bit
+    // wire [2*VC_W-1:0] double_req = {req,req};
+    // wire [2*VC_W-1:0] double_grant = double_req & ~(double_req-grant_base);
+    // assign next_grant = double_grant[VC_W-1:0] | double_grant[2*VC_W-1:VC_W];
+
+    matrix_arbiter #(
+      .REQUEST_LINES  (VC_W )
+    ) 
+    u_matrix_arbiter (
+      .rst   (rst   ),
+      .clk   (clk   ),
+      .en    (|req  ),
+      .req   (req   ), 
+      .grant (grant )    
+    );
 end
 else begin
     initial begin
