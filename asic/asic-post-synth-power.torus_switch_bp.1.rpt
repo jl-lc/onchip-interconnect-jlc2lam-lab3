@@ -1,0 +1,63 @@
+Loading db file '/CMC/kits/tsmc_65nm_libs/tcbn65gplus_200a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcbn65gplus_140b/tcbn65gplusbc.db'
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+ 
+****************************************
+Report : power
+        -hier
+        -analysis_effort low
+Design : torus_switch_bp_D_W1
+Version: V-2023.12-SP2
+Date   : Wed Jul  9 03:18:28 2025
+****************************************
+
+
+Library(s) Used:
+
+    tcbn65gplusbc (File: /CMC/kits/tsmc_65nm_libs/tcbn65gplus_200a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcbn65gplus_140b/tcbn65gplusbc.db)
+
+
+Operating Conditions: BCCOM   Library: tcbn65gplusbc
+Wire Load Model Mode: segmented
+
+Design        Wire Load Model            Library
+------------------------------------------------
+torus_switch_bp_D_W1   ZeroWireload      tcbn65gplusbc
+shadow_reg_combi_D_W5_0 ZeroWireload     tcbn65gplusbc
+DOR_BP_X_W2_Y_W2_X2_Y2 ZeroWireload      tcbn65gplusbc
+torus_xbar_1b_0        ZeroWireload      tcbn65gplusbc
+shadow_reg_combi_D_W6  ZeroWireload      tcbn65gplusbc
+shadow_reg_combi_D_W5_1 ZeroWireload     tcbn65gplusbc
+shadow_reg_combi_D_W5_2 ZeroWireload     tcbn65gplusbc
+torus_xbar_1b_1        ZeroWireload      tcbn65gplusbc
+torus_xbar_1b_2        ZeroWireload      tcbn65gplusbc
+torus_xbar_1b_3        ZeroWireload      tcbn65gplusbc
+torus_xbar_1b_4        ZeroWireload      tcbn65gplusbc
+
+
+Global Operating Voltage = 1.1  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000pf
+    Time Units = 1ns
+    Dynamic Power Units = 1mW    (derived from V,C,T units)
+    Leakage Power Units = 1nW
+
+
+--------------------------------------------------------------------------------
+                                       Switch   Int      Leak     Total
+Hierarchy                              Power    Power    Power    Power    %
+--------------------------------------------------------------------------------
+torus_switch_bp_D_W1                   2.13e-02    0.270 1.13e+04    0.302 100.0
+  s_e (shadow_reg_combi_D_W5_1)        3.63e-03 6.17e-02 2.14e+03 6.75e-02  22.3
+  s_s (shadow_reg_combi_D_W6)          3.80e-03 6.94e-02 2.42e+03 7.56e-02  25.0
+  genblk1[4].u_torus_xbar_1b (torus_xbar_1b_1) 4.23e-04 2.17e-03  252.882 2.85e-03   0.9
+  genblk1[3].u_torus_xbar_1b (torus_xbar_1b_2) 4.23e-04 2.19e-03  251.835 2.87e-03   0.9
+  genblk1[2].u_torus_xbar_1b (torus_xbar_1b_3) 4.26e-04 2.19e-03  252.800 2.87e-03   1.0
+  genblk1[1].u_torus_xbar_1b (torus_xbar_1b_4) 4.33e-04 2.22e-03  252.578 2.91e-03   1.0
+  genblk1[0].u_torus_xbar_1b (torus_xbar_1b_0) 4.29e-04 2.19e-03  252.259 2.88e-03   1.0
+  u_DOR_BP (DOR_BP_X_W2_Y_W2_X2_Y2)    4.90e-03 6.03e-03 1.14e+03 1.21e-02   4.0
+  s_w (shadow_reg_combi_D_W5_2)        3.53e-03 6.06e-02 2.15e+03 6.63e-02  21.9
+  s_n (shadow_reg_combi_D_W5_0)        3.33e-03 6.08e-02 2.16e+03 6.63e-02  21.9
+1

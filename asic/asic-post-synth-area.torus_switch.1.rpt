@@ -1,0 +1,49 @@
+ 
+****************************************
+Report : area
+Design : torus_switch_D_W1
+Version: V-2023.12-SP2
+Date   : Wed Jul  9 03:17:49 2025
+****************************************
+
+Library(s) Used:
+
+    tcbn65gplusbc (File: /CMC/kits/tsmc_65nm_libs/tcbn65gplus_200a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcbn65gplus_140b/tcbn65gplusbc.db)
+
+Number of ports:                           96
+Number of nets:                           158
+Number of cells:                           82
+Number of combinational cells:             51
+Number of sequential cells:                25
+Number of macros/black boxes:               0
+Number of buf/inv:                         11
+Number of references:                      10
+
+Combinational area:                111.240004
+Buf/Inv area:                       11.880000
+Noncombinational area:             175.679999
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                   286.920003
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area          Local cell area
+                                  ------------------  --------------------------- 
+Hierarchical cell                 Absolute   Percent  Combi-    Noncombi-  Black-
+                                  Total      Total    national  national   boxes   Design
+--------------------------------  ---------  -------  --------  ---------  ------  -------------------
+torus_switch_D_W1                  286.9200    100.0   27.0000   175.6800  0.0000  torus_switch_D_W1
+genblk1[0].u_torus_xbar_1b           9.7200      3.4    9.7200     0.0000  0.0000  torus_xbar_1b_0
+genblk1[1].u_torus_xbar_1b           9.7200      3.4    9.7200     0.0000  0.0000  torus_xbar_1b_4
+genblk1[2].u_torus_xbar_1b           9.7200      3.4    9.7200     0.0000  0.0000  torus_xbar_1b_3
+genblk1[3].u_torus_xbar_1b           9.7200      3.4    9.7200     0.0000  0.0000  torus_xbar_1b_2
+genblk1[4].u_torus_xbar_1b           9.7200      3.4    9.7200     0.0000  0.0000  torus_xbar_1b_1
+u_dor                               35.6400     12.4   35.6400     0.0000  0.0000  dor_X_W2_Y_W2_X2_Y2
+--------------------------------  ---------  -------  --------  ---------  ------  -------------------
+Total                                                 111.2400   175.6800  0.0000
+
+1

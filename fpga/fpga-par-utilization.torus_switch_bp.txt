@@ -1,0 +1,33 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
+| Date         : Fri Jul  4 22:02:12 2025
+| Host         : haulcraft running 64-bit AlmaLinux release 8.10 (Cerulean Leopard)
+| Command      : report_utilization -file fpga-par-utilization.torus_switch_bp.txt -hierarchical
+| Design       : torus_switch_bp
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------+----------------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+|     Instance    |              Module              | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++-----------------+----------------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+| torus_switch_bp |                            (top) |         68 |         68 |       0 |    0 |  31 |      0 |      0 |          0 |
+|   s_e           |                 shadow_reg_combi |          3 |          3 |       0 |    0 |   7 |      0 |      0 |          0 |
+|   s_n           |               shadow_reg_combi_0 |         18 |         18 |       0 |    0 |   8 |      0 |      0 |          0 |
+|   s_s           | shadow_reg_combi__parameterized0 |         14 |         14 |       0 |    0 |   8 |      0 |      0 |          0 |
+|   s_w           |               shadow_reg_combi_1 |         35 |         35 |       0 |    0 |   8 |      0 |      0 |          0 |
++-----------------+----------------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

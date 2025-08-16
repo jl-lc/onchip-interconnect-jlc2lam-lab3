@@ -1,0 +1,61 @@
+ 
+****************************************
+Report : area
+Design : torus_switch_credit_D_W1
+Version: V-2023.12-SP2
+Date   : Wed Jul  9 03:19:13 2025
+****************************************
+
+Library(s) Used:
+
+    tcbn65gplusbc (File: /CMC/kits/tsmc_65nm_libs/tcbn65gplus_200a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcbn65gplus_140b/tcbn65gplusbc.db)
+
+Number of ports:                          603
+Number of nets:                          4359
+Number of cells:                         3961
+Number of combinational cells:           2875
+Number of sequential cells:              1068
+Number of macros/black boxes:               0
+Number of buf/inv:                        319
+Number of references:                      12
+
+Combinational area:               7982.280144
+Buf/Inv area:                      405.720016
+Noncombinational area:            7307.280161
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                 15289.560305
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area           Local cell area
+                                  -------------------  ---------------------------- 
+Hierarchical cell                 Absolute    Percent  Combi-     Noncombi-  Black-
+                                  Total       Total    national   national   boxes   Design
+--------------------------------  ----------  -------  ---------  ---------  ------  ----------------------------------------------------------------------------
+torus_switch_credit_D_W1          15289.5603    100.0     7.5600     0.0000  0.0000  torus_switch_credit_D_W1
+east_conn_tx                        348.8400      2.3   246.2400   102.6000  0.0000  credit_bp_tx_VC_W3_D_W1_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter__1
+genblk1[0].u_torus_xbar_1b            9.7200      0.1     9.7200     0.0000  0.0000  torus_xbar_1b_0
+genblk1[1].u_torus_xbar_1b            9.7200      0.1     9.7200     0.0000  0.0000  torus_xbar_1b_4
+genblk1[2].u_torus_xbar_1b            9.7200      0.1     9.7200     0.0000  0.0000  torus_xbar_1b_3
+genblk1[3].u_torus_xbar_1b            9.7200      0.1     9.7200     0.0000  0.0000  torus_xbar_1b_2
+genblk1[4].u_torus_xbar_1b            9.7200      0.1     9.7200     0.0000  0.0000  torus_xbar_1b_1
+north_conn_rx                      7267.3201     47.5    45.0000     0.0000  0.0000  credit_bp_rx_VC_W3_D_W1_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver__0
+north_conn_rx/gen_vc_logic[0].vc_fifo  2397.2400    15.7 1220.4000 1176.8400 0.0000  fifo32_DEPTH321_WIDTH5_RLATENCY0_0
+north_conn_rx/gen_vc_logic[1].vc_fifo  2397.2400    15.7 1220.4000 1176.8400 0.0000  fifo32_DEPTH321_WIDTH5_RLATENCY0_5
+north_conn_rx/gen_vc_logic[2].vc_fifo  2397.2400    15.7 1220.4000 1176.8400 0.0000  fifo32_DEPTH321_WIDTH5_RLATENCY0_4
+north_conn_rx/genblk2.u_matrix_arbiter    30.6000     0.2   10.0800   20.5200 0.0000 matrix_arbiter_REQUEST_LINES3_0
+south_conn_tx                       348.8400      2.3   246.2400   102.6000  0.0000  credit_bp_tx_VC_W3_D_W1_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter__0
+u_DOR_CREDIT                          1.0800      0.0     1.0800     0.0000  0.0000  DOR_CREDIT_VC_W3_X_W2_Y_W2_D_W1_X2_Y2
+west_conn_rx                       7267.3201     47.5    45.0000     0.0000  0.0000  credit_bp_rx_VC_W3_D_W1_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver__1
+west_conn_rx/gen_vc_logic[0].vc_fifo  2397.2400    15.7 1220.4000 1176.8400  0.0000  fifo32_DEPTH321_WIDTH5_RLATENCY0_3
+west_conn_rx/gen_vc_logic[1].vc_fifo  2397.2400    15.7 1220.4000 1176.8400  0.0000  fifo32_DEPTH321_WIDTH5_RLATENCY0_2
+west_conn_rx/gen_vc_logic[2].vc_fifo  2397.2400    15.7 1220.4000 1176.8400  0.0000  fifo32_DEPTH321_WIDTH5_RLATENCY0_1
+west_conn_rx/genblk2.u_matrix_arbiter    30.6000     0.2   10.0800   20.5200 0.0000  matrix_arbiter_REQUEST_LINES3_1
+--------------------------------  ----------  -------  ---------  ---------  ------  ----------------------------------------------------------------------------
+Total                                                  7982.2801  7307.2802  0.0000
+
+1

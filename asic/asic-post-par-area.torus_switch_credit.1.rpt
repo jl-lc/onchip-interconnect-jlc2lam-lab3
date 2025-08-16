@@ -1,0 +1,21 @@
+    Hinst Name                           Module Name                                                                  Inst Count           Total Area
+--------------------------------------------------------------------------------------------------------------------------------------------------
+torus_switch_credit_D_W1                                                                                                    3773            15044.760
+ east_conn_tx                            credit_bp_tx_VC_W3_D_W1_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter__1        106              348.840
+ genblk1[0].u_torus_xbar_1b              torus_xbar_1b_0                                                                       4                9.720
+ genblk1[1].u_torus_xbar_1b              torus_xbar_1b_4                                                                       4                9.720
+ genblk1[2].u_torus_xbar_1b              torus_xbar_1b_3                                                                       4                9.720
+ genblk1[3].u_torus_xbar_1b              torus_xbar_1b_2                                                                       4                9.720
+ genblk1[4].u_torus_xbar_1b              torus_xbar_1b_1                                                                       4                9.720
+ north_conn_rx                           credit_bp_rx_VC_W3_D_W1_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver__0        1768             7144.920
+  north_conn_rx/gen_vc_logic[0].vc_fifo  fifo32_DEPTH321_WIDTH5_RLATENCY0_0                                                  580             2356.920
+  north_conn_rx/gen_vc_logic[1].vc_fifo  fifo32_DEPTH321_WIDTH5_RLATENCY0_5                                                  580             2356.920
+  north_conn_rx/gen_vc_logic[2].vc_fifo  fifo32_DEPTH321_WIDTH5_RLATENCY0_4                                                  580             2356.920
+  north_conn_rx/genblk2.u_matrix_arbiter matrix_arbiter_REQUEST_LINES3_0                                                       8               30.600
+ south_conn_tx                           credit_bp_tx_VC_W3_D_W1_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter__0        106              348.840
+ u_DOR_CREDIT                            DOR_CREDIT_VC_W3_X_W2_Y_W2_D_W1_X2_Y2                                                 1                1.080
+ west_conn_rx                            credit_bp_rx_VC_W3_D_W1_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver__1        1768             7144.920
+  west_conn_rx/gen_vc_logic[0].vc_fifo   fifo32_DEPTH321_WIDTH5_RLATENCY0_3                                                  580             2356.920
+  west_conn_rx/gen_vc_logic[1].vc_fifo   fifo32_DEPTH321_WIDTH5_RLATENCY0_2                                                  580             2356.920
+  west_conn_rx/gen_vc_logic[2].vc_fifo   fifo32_DEPTH321_WIDTH5_RLATENCY0_1                                                  580             2356.920
+  west_conn_rx/genblk2.u_matrix_arbiter  matrix_arbiter_REQUEST_LINES3_1                                                       8               30.600

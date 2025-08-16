@@ -1,0 +1,9 @@
+    Hinst Name              Module Name          Inst Count           Total Area
+-----------------------------------------------------------------------------
+torus_switch_D_W1                                        76              286.920
+ genblk1[0].u_torus_xbar_1b torus_xbar_1b_0               4                9.720
+ genblk1[1].u_torus_xbar_1b torus_xbar_1b_4               4                9.720
+ genblk1[2].u_torus_xbar_1b torus_xbar_1b_3               4                9.720
+ genblk1[3].u_torus_xbar_1b torus_xbar_1b_2               4                9.720
+ genblk1[4].u_torus_xbar_1b torus_xbar_1b_1               4                9.720
+ u_dor                      dor_X_W2_Y_W2_X2_Y2          18               35.640

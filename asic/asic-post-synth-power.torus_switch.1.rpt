@@ -1,0 +1,55 @@
+Loading db file '/CMC/kits/tsmc_65nm_libs/tcbn65gplus_200a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcbn65gplus_140b/tcbn65gplusbc.db'
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+ 
+****************************************
+Report : power
+        -hier
+        -analysis_effort low
+Design : torus_switch_D_W1
+Version: V-2023.12-SP2
+Date   : Wed Jul  9 03:17:50 2025
+****************************************
+
+
+Library(s) Used:
+
+    tcbn65gplusbc (File: /CMC/kits/tsmc_65nm_libs/tcbn65gplus_200a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcbn65gplus_140b/tcbn65gplusbc.db)
+
+
+Operating Conditions: BCCOM   Library: tcbn65gplusbc
+Wire Load Model Mode: segmented
+
+Design        Wire Load Model            Library
+------------------------------------------------
+torus_switch_D_W1      ZeroWireload      tcbn65gplusbc
+dor_X_W2_Y_W2_X2_Y2    ZeroWireload      tcbn65gplusbc
+torus_xbar_1b_0        ZeroWireload      tcbn65gplusbc
+torus_xbar_1b_1        ZeroWireload      tcbn65gplusbc
+torus_xbar_1b_2        ZeroWireload      tcbn65gplusbc
+torus_xbar_1b_3        ZeroWireload      tcbn65gplusbc
+torus_xbar_1b_4        ZeroWireload      tcbn65gplusbc
+
+
+Global Operating Voltage = 1.1  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000pf
+    Time Units = 1ns
+    Dynamic Power Units = 1mW    (derived from V,C,T units)
+    Leakage Power Units = 1nW
+
+
+--------------------------------------------------------------------------------
+                                       Switch   Int      Leak     Total
+Hierarchy                              Power    Power    Power    Power    %
+--------------------------------------------------------------------------------
+torus_switch_D_W1                      7.89e-03    0.245 6.55e+03    0.260 100.0
+  genblk1[4].u_torus_xbar_1b (torus_xbar_1b_1) 3.66e-04 2.04e-03  242.938 2.65e-03   1.0
+  genblk1[3].u_torus_xbar_1b (torus_xbar_1b_2) 3.66e-04 2.06e-03  242.746 2.67e-03   1.0
+  genblk1[2].u_torus_xbar_1b (torus_xbar_1b_3) 3.76e-04 2.10e-03  242.814 2.72e-03   1.0
+  genblk1[1].u_torus_xbar_1b (torus_xbar_1b_4) 3.77e-04 2.10e-03  242.879 2.72e-03   1.0
+  genblk1[0].u_torus_xbar_1b (torus_xbar_1b_0) 3.75e-04 2.10e-03  242.967 2.72e-03   1.0
+  u_dor (dor_X_W2_Y_W2_X2_Y2)          2.27e-03 2.98e-03  713.072 5.96e-03   2.3
+1
